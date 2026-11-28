@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lucky;src:url(LuckiestGuy.ttf)}html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas><script type="module">
+import { setup, frame } from "./kit.js";
+const q = new URLSearchParams(location.search); const W = +q.get("w") || 1920, H = +q.get("h") || 1080;
+const c = document.getElementById("c"); c.width = W; c.height = H; const g = c.getContext("2d");
+try {
+  const T = await (await fetch(q.get("tl") || "timeline.json")).json();
+  await document.fonts.load("80px Lucky");
+  setup(g, W, H);
+  window.renderAt = (t) => { frame(T, t); return c.toDataURL("image/jpeg", 0.92); };
+  window.ready = true;
+} catch (e) { window.err = String(e.stack || e); console.log(window.err); }
+</script></body></html>
